@@ -1,29 +1,26 @@
 # Face Detection with OpenCV
 
-A Python project exploring face detection with OpenCV and Haar cascade classifiers.
+A small computer vision project that detects frontal faces in images using OpenCV's Haar cascade classifier.
 
-## Overview
+## Method
 
-The project uses a pre-trained Haar cascade classifier to identify face-like regions in image or video input. Detected regions can then be marked for visual inspection.
+The notebook loads an image, converts it to grayscale and applies a pre-trained frontal-face cascade. Detected regions are marked on a copy of the original image.
 
-## Technology
+## Run the Notebook
 
-- Python
-- OpenCV
-- Haar cascade classifiers
-- Jupyter Notebook
+Open [face_detection_haar_cascade.ipynb](face_detection_haar_cascade.ipynb) in Google Colab or Jupyter.
 
-## Project Files
+For a local environment, install the dependencies:
 
-The repository contains Jupyter notebooks with the face detection experiments.
+```bash
+pip install -r requirements.txt
+```
 
-## Running the Project
-
-Install OpenCV in a Python environment and open the notebook in Jupyter. Review the notebook cells for the required input files and execution order.
+The notebook uses Google Colab's upload interface. For local Jupyter use, replace the upload cell with a local image path.
 
 ## Limitations
 
-Haar cascade detection can be affected by lighting, face angle, image quality and partial obstruction. It is a traditional detection approach and is not equivalent to a modern deep learning face detector.
+Haar cascade detection is most reliable on clear, front-facing images. Results can be affected by lighting, face angle, image resolution and partial obstruction. This project detects face regions; it does not identify people.
 
 ## Repository
 
