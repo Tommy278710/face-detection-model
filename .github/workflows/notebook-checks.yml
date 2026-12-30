@@ -1,0 +1,46 @@
+name: Notebook checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate notebook JSON and code cells
+        run: |
+          python - <<'PY'
+          import ast
+          import json
+          from pathlib import Path
+
+          notebooks = list(Path(".").rglob("*.ipynb"))
+          if not notebooks:
+              raise SystemExit("No notebooks found.")
+
+          for notebook_path in notebooks:
+              notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
+              for index, cell in enumerate(notebook.get("cells", [])):
+                  if cell.get("cell_type") != "code":
+                      continue
+                  source = "".join(cell.get("source", []))
+                  source = "\n".join(
+                      line for line in source.splitlines()
+                      if not line.lstrip().startswith(("!", "%"))
+                  )
+                  if source.strip():
+                      ast.parse(source, filename=f"{notebook_path}:cell-{index}")
+          print(f"Validated {len(notebooks)} notebook files.")
+          PY
